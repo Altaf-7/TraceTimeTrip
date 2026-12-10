@@ -1,0 +1,29 @@
+{
+  "success": true,
+  "trip": {
+    "total_duration_mins": 255,
+    "total_travel_mins": 45,
+    "total_dwell_mins": 190,
+    "safety_buffer_mins": 20,
+    "start_clock": "09:30 AM",
+    "end_clock": "01:45 PM",
+    "return_to_start": true
+  },
+  "optimized_places": [
+    {
+      "name": "Coit Tower",
+      "lat": 37.8024,
+      "lng": -122.4058,
+      "arrival_time": "09:45 AM",
+      "departure_time": "10:35 AM",
+      "duration_mins": 50,
+      "category": "viewpoint",
+      "is_meal_stop": false,
+      "selection_reasons": ["Top Rated (4.6★)", "Scenic View"],
+      "ai_reasoning": "Iconic panoramic views over SF Bay."
+    }
+  ],
+  "polyline": "encoded_polyline...",
+  "google_maps_url": "https://www.google.com/maps/dir/?api=1...",
+  "rejected_destinations": []
+}
