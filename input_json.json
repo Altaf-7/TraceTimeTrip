@@ -1,10 +1,9 @@
 {
   "start_location": {
     "lat": 37.7749,
-    "lng": -122.4194,
+    "lon": -122.4194,
     "address": "San Francisco, CA"
   },
-  "available_time_minutes": 270,
   "start_time": "09:30 AM",
   "end_time": "2:00 PM",
   "transport_mode": "Driving",

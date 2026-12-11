@@ -11,6 +11,6 @@ from .orchestrator import orchestrate
 def index(request):
     if(request.method=='POST'):
         body = json.loads(request.body) if request.body else {}
-        return JsonResponse(orchestrate(body),safe=False)
+        return JsonResponse({"data" : orchestrate(body)})
 
     return JsonResponse({"error": "Only POST requests are allowed"}, status=405)

@@ -1,21 +1,21 @@
 from datetime import datetime, time
 from .places import get_nearby_places
 
-distance_in_kms = {
+DISTANCE_IN_KMS = {
     "Driving" : 15,
     "Biking" : 8,
     "walking" : 5
 }
 
-places_by_category_mapping = {
+PLACES_BY_CATEGORY_MAPPING = {
     "Dining" : "catering.restaurant",
     "Shopping_mall" : "commercial.shopping_mall",
     "Sights": "tourism.sights",
-    "Wildlife": "entertainment.zoo,national_park,leisure.park",
+    "Wildlife": "entertainment.zoo,national_park",
 }
 
 
-# places_by_category_mapping = {
+# PLACES_BY_CATEGORY_MAPPING = {
 #     # Food & Drinks
 #     "Dining": "catering.restaurant",
 #     "Cafes": "catering.cafe,catering.fast_food",
@@ -74,8 +74,8 @@ def dining_possible(body):
 
 
 def get_candidate_spots(body):
-    lat, lon = body["start_location"]["lat"], body["start_location"]["lng"]
-    radius_in_meters = distance_in_kms[body["transport_mode"]]*1000
+    lat, lon = body["start_location"]["lat"], body["start_location"]["lon"]
+    radius_in_meters = DISTANCE_IN_KMS[body["transport_mode"]]*1000
 
     candidate_spots = {}
 
@@ -86,7 +86,7 @@ def get_candidate_spots(body):
         candidate_spots[interest] = get_nearby_places(
             lat=lat,
             lon=lon,
-            categories=places_by_category_mapping[interest],
+            categories=PLACES_BY_CATEGORY_MAPPING[interest],
             radius_meters=radius_in_meters,
             limit=limit_each_category
         )
