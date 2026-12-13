@@ -1,5 +1,5 @@
 import math
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, time
 
 DWELL_TIME_IN_MINS = {
     "Dining": 60,
@@ -55,6 +55,7 @@ def build_itinerary(body, candidate_spots):
 
     itinerary = []
     visited_names = set()
+    lunch_done, dinner_done = False, False
 
     categories = [cat for cat, spots in candidate_spots.items() if spots]
 
@@ -66,9 +67,21 @@ def build_itinerary(body, candidate_spots):
 
     # stop when we tried every category and nothing fits anymore
     while failed_attempts < len(categories):
-        category = categories[cat_index%len(categories)]
-        cat_index += 1
+        now = current_time.time()
+        is_lunch_window = time(12,0) <= now <= time(14,0)
+        is_dinner_window = time(19,0) <= now <= time(21,0)
 
+        if "Dining" in categories and ((is_lunch_window and not lunch_done) or (is_dinner_window and not dinner_done)):
+            category = "Dining"
+        else:
+            category = categories[cat_index%len(categories)]
+            cat_index += 1
+
+            if category=='Dining':
+                failed_attempts += 1
+                continue
+
+                
         # filter our already visited places
         available = [p for p in candidate_spots[category] if p['name'] not in visited_names]
         if not available:
@@ -77,12 +90,12 @@ def build_itinerary(body, candidate_spots):
 
         # Sort by closest to where we currently are
         available.sort(
-            key=lambda p: estimate_travel_mins(current_lat,current_lon,p['lat'],p['lon'],transport_mode)
+            key=lambda p: estimate_travel_mins(current_lat, current_lon, p['lat'], p['lon'], transport_mode)
         )
         best_spot = available[0]
 
         travel_to = estimate_travel_mins(current_lat, current_lon, best_spot["lat"], best_spot["lon"], transport_mode)
-        dwell = DWELL_TIME_IN_MINS.get(category,45)
+        dwell = DWELL_TIME_IN_MINS.get(category, 45)
         travel_home = estimate_travel_mins(best_spot["lat"], best_spot["lon"], start_lat, start_lon, transport_mode)
 
         minutes_left = (end_time - current_time).total_seconds() / 60
@@ -103,6 +116,12 @@ def build_itinerary(body, candidate_spots):
                 "travel_mins": travel_to,
                 "dwell_mins": dwell,
             })
+
+            if category=='Dining':
+                if is_lunch_window:
+                    lunch_done = True
+                elif is_dinner_window:
+                    dinner_done = True
 
             visited_names.add(best_spot["name"])
             current_time = departure
