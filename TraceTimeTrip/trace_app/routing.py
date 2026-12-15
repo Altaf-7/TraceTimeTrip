@@ -91,6 +91,7 @@ def build_itinerary(body, candidate_spots):
         # Sort by closest to where we currently are
         available.sort(
             key=lambda p: estimate_travel_mins(current_lat, current_lon, p['lat'], p['lon'], transport_mode)
+            - (p.get("quality_score", 0) * 5)
         )
         best_spot = available[0]
 

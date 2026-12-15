@@ -10,7 +10,7 @@ DISTANCE_IN_KMS = {
 PLACES_BY_CATEGORY_MAPPING = {
     "Dining" : "catering.restaurant",
     "Shopping_mall" : "commercial.shopping_mall",
-    "Sights": "tourism.sights",
+    "Sights": "tourism.attraction,entertainment.museum,tourism.sights.castle,tourism.sights.fort,tourism.sights.ruines",
     "Wildlife": "entertainment.zoo,national_park",
 }
 
@@ -39,7 +39,7 @@ PLACES_BY_CATEGORY_MAPPING = {
 # }
 
 
-limit_each_category = 10
+LIMIT_EACH_CATEGORY = 50
 
 """
 checks if lunch and dinner time is included during the given duration.
@@ -88,7 +88,7 @@ def get_candidate_spots(body):
             lon=lon,
             categories=PLACES_BY_CATEGORY_MAPPING[interest],
             radius_meters=radius_in_meters,
-            limit=limit_each_category
+            limit=LIMIT_EACH_CATEGORY
         )
 
     return candidate_spots
