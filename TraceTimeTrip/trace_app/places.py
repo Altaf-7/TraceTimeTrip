@@ -66,6 +66,7 @@ def get_nearby_places(lat, lon, categories, radius_meters=5000, limit=50):
 
         places.append({
             "name" : name,
+            "city" : props.get("city", ""),
             "address" : props.get("formatted"),
             "lat" : props.get("lat"),
             "lon" : props.get("lon"),

@@ -1,29 +1,115 @@
 {
-  "success": true,
-  "trip": {
-    "total_duration_mins": 255,
-    "total_travel_mins": 45,
-    "total_dwell_mins": 190,
-    "safety_buffer_mins": 20,
-    "start_clock": "09:30 AM",
-    "end_clock": "01:45 PM",
-    "return_to_start": true
-  },
-  "optimized_places": [
-    {
-      "name": "Coit Tower",
-      "lat": 37.8024,
-      "lng": -122.4058,
-      "arrival_time": "09:45 AM",
-      "departure_time": "10:35 AM",
-      "duration_mins": 50,
-      "category": "viewpoint",
-      "is_meal_stop": false,
-      "selection_reasons": ["Top Rated (4.6★)", "Scenic View"],
-      "ai_reasoning": "Iconic panoramic views over SF Bay."
-    }
-  ],
-  "polyline": "encoded_polyline...",
-  "google_maps_url": "https://www.google.com/maps/dir/?api=1...",
-  "rejected_destinations": []
+  "data": {
+    "google_map_link": "https://www.google.com/maps/dir/?api=1&origin=Maulana+Azad+National+Institite+of+Technology+Bhopal&destination=Maulana+Azad+National+Institite+of+Technology+Bhopal&waypoints=Van+Vihar+National+Park%2CBhopal%7CTaj-ul-Masajid%2CBhopal%7CHoney%27s+Kitchen+Official+Bhopal%2CBhopal%7CRemember+Bhopal+Museum%2CBhopal%7CState+Museum%2CBhopal%7CBoat+Club%2CBhopal%7CIndira+Gandhi+Rashtriya+Manav+Sangrahalaya%2CBhopal%7CState+Museum+Bhopal%2CBhopal%7CRegional+Science+Center%2CBhopal&travelmode=driving",
+    "itinerary": [
+      {
+        "name": "Van Vihar National Park",
+        "category": "Wildlife",
+        "city": "Bhopal",
+        "address": "Bhopal, Bhopal - 462001, Madhya Pradesh, India",
+        "lat": 23.2295537,
+        "lon": 77.3658675,
+        "arrival_time": "09:39 AM",
+        "departure_time": "11:09 AM",
+        "travel_mins": 9,
+        "dwell_mins": 90
+      },
+      {
+        "name": "Taj-ul-Masajid",
+        "category": "Sights",
+        "city": "Bhopal",
+        "address": "Taj-ul-Masajid Road, Bhopal, Bhopal - 462001, Madhya Pradesh, India",
+        "lat": 23.2629523,
+        "lon": 77.3928153,
+        "arrival_time": "11:18 AM",
+        "departure_time": "12:03 PM",
+        "travel_mins": 9,
+        "dwell_mins": 45
+      },
+      {
+        "name": "Honey's Kitchen Official Bhopal",
+        "category": "Dining",
+        "city": "Bhopal",
+        "address": "Honey's Kitchen Official Bhopal, Shop no 9, Tarun Market 1250 Tulsi nagar., Main Road 1, Bhopal, Bhopal - 462003, Madhya Pradesh, India",
+        "lat": 23.230231,
+        "lon": 77.4115543,
+        "arrival_time": "12:11 PM",
+        "departure_time": "01:11 PM",
+        "travel_mins": 8,
+        "dwell_mins": 60
+      },
+      {
+        "name": "Remember Bhopal Museum",
+        "category": "Sights",
+        "city": "Bhopal",
+        "address": "Remember Bhopal Museum, Berasia Road, Bhopal, Bhopal - 462001, Madhya Pradesh, India",
+        "lat": 23.2924467,
+        "lon": 77.4008672,
+        "arrival_time": "01:25 PM",
+        "departure_time": "02:10 PM",
+        "travel_mins": 14,
+        "dwell_mins": 45
+      },
+      {
+        "name": "State Museum",
+        "category": "Sights",
+        "city": "Bhopal",
+        "address": "State Museum, Shantivardhan Marg, Ibrahimpura, Bhopal - 462001, Madhya Pradesh, India",
+        "lat": 23.2355777,
+        "lon": 77.3855503,
+        "arrival_time": "02:23 PM",
+        "departure_time": "03:08 PM",
+        "travel_mins": 13,
+        "dwell_mins": 45
+      },
+      {
+        "name": "Boat Club",
+        "category": "Sights",
+        "city": "Bhopal",
+        "address": "Boat Club, Lake View Walk Path, Ibrahimpura, Bhopal - 462001, Madhya Pradesh, India",
+        "lat": 23.2429786,
+        "lon": 77.3813092,
+        "arrival_time": "03:13 PM",
+        "departure_time": "03:58 PM",
+        "travel_mins": 5,
+        "dwell_mins": 45
+      },
+      {
+        "name": "Indira Gandhi Rashtriya Manav Sangrahalaya",
+        "category": "Sights",
+        "city": "Bhopal",
+        "address": "Indira Gandhi Rashtriya Manav Sangrahalaya, Lake View Walk Path, Ibrahimpura, Bhopal - 462001, Madhya Pradesh, India",
+        "lat": 23.2326231,
+        "lon": 77.3784847,
+        "arrival_time": "04:03 PM",
+        "departure_time": "04:48 PM",
+        "travel_mins": 5,
+        "dwell_mins": 45
+      },
+      {
+        "name": "State Museum Bhopal",
+        "category": "Sights",
+        "city": "Bhopal",
+        "address": "State Museum Bhopal, Shantivardhan Marg, Ibrahimpura, Bhopal - 462001, Madhya Pradesh, India",
+        "lat": 23.2348191,
+        "lon": 77.3851312,
+        "arrival_time": "04:53 PM",
+        "departure_time": "05:38 PM",
+        "travel_mins": 5,
+        "dwell_mins": 45
+      },
+      {
+        "name": "Regional Science Center",
+        "category": "Sights",
+        "city": "Bhopal",
+        "address": "Regional Science Center, Shantivardhan Marg, Ibrahimpura, Bhopal - 462001, Madhya Pradesh, India",
+        "lat": 23.2361454,
+        "lon": 77.3898639,
+        "arrival_time": "05:43 PM",
+        "departure_time": "06:28 PM",
+        "travel_mins": 5,
+        "dwell_mins": 45
+      }
+    ]
+  }
 }

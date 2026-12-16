@@ -109,6 +109,7 @@ def build_itinerary(body, candidate_spots):
             itinerary.append({
                 "name": best_spot["name"],
                 "category": category,
+                "city" : best_spot["city"],
                 "address": best_spot["address"],
                 "lat": best_spot["lat"],
                 "lon": best_spot["lon"],
