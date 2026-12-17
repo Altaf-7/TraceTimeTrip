@@ -9,7 +9,8 @@ Given a starting coordinate, time window (`start_time` to `end_time`), transport
 1. **Analyzes interests & meal windows** (`trace_app/analyze_intrests.py`): Filters out `Dining` if the trip window does not overlap lunch (`12:00 PM – 02:00 PM`) or dinner (`07:00 PM – 09:00 PM`), and maps each interest to Geoapify place categories.
 2. **Fetches candidate places** (`trace_app/places.py`): Queries the Geoapify Places API within a transport-mode-specific radius around `start_location`.
 3. **Builds a circular itinerary** (`trace_app/routing.py`): Greedily selects the nearest unvisited spot per category in round-robin order, estimating travel times with a Haversine-based road-distance approximation and ensuring enough time remains to return to the start location before `end_time`.
-4. **Build Google Map's link for circular itinerary** (`trace_app/map.py`): Marks origin and destination along with the waypoints in between and encode it in google maps offical direction link.
+4. **Untangle circular itinerary and recalculate time durations** (`trace_app/optimizer.py`): reversing intervals of circular itinerary for finding least time duration travel and recaluate travel times with a Haversine-based road-distance approximation begining `start_time`.
+5. **Build Google Map's link for circular itinerary** (`trace_app/map.py`): Marks origin and destination along with the waypoints in between and encode it in google maps offical direction link.
 
 ## Project Structure
 
@@ -30,6 +31,7 @@ TTT/
         ├── analyze_intrests.py     # Category mapping, search radius & meal checks
         ├── places.py               # Geoapify Places API client
         ├── map.py                  # Generate Google Map's link
+        ├── optimizer.py            # Untangle the overlapping paths in itinerary
         └── routing.py              # Travel time estimation & itinerary builder
 ```
 
