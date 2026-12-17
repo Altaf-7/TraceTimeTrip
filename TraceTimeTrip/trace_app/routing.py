@@ -24,7 +24,7 @@ multiplied by a small buffer (1.3x for real roads) and divide by an average city
 
 https://en.wikipedia.org/wiki/Haversine_formula
 """
-def estimate_travel_mins(lat1, lon1, lat2, lon2, transport_mode='Driving'):
+def haversine_kilometers(lat1, lon1, lat2, lon2):
     R = 6371 # Earth radius in km
     dlat = math.radians(lat1-lat2)
     dlon = math.radians(lon1-lon2)
@@ -34,11 +34,35 @@ def estimate_travel_mins(lat1, lon1, lat2, lon2, transport_mode='Driving'):
         math.cos(math.radians(lat1))*math.cos(math.radians(lat2))*math.sin(dlon/2)**2
     )
 
-    straight_km = R*2*math.atan2(math.sqrt(a),math.sqrt(1-a))
+    return R*2*math.atan2(math.sqrt(a),math.sqrt(1-a))
 
+
+def estimate_travel_mins(lat1, lon1, lat2, lon2, transport_mode='Driving'):
+    straight_km = haversine_kilometers(lat1,lon1,lat2,lon2)
     road_km = straight_km * 1.3  # Rough road-curve adjustment
     speed = SPEED_IN_KMPH.get(transport_mode, 25.0)
     return max(5, round((road_km / speed) * 60))  # Minimum 5 mins
+
+
+def is_duplicate_spot(spot, visited_spot, distance_thereshold_meter=500):
+    name = spot['name'].strip().lower()
+    city = spot.get('city',"").strip().lower()
+    clean_name = name.replace(city, "").strip() if city else name
+
+    for seen in visited_spot:
+        seen_name = seen['name'].strip().lower()
+        seen_city = seen.get('city',"").strip().lower()
+        clean_seen = seen_name.replace(seen_city,"").strip() if seen_city else seen_name
+
+        if clean_name and clean_name == clean_seen:
+            return True
+
+        if clean_name and clean_seen:
+            distance_in_meters = haversine_kilometers(spot['lat'],spot['lon'],seen['lat'],seen['lon'])*1000
+            if distance_in_meters <= distance_thereshold_meter and (clean_name in clean_seen or clean_seen in clean_name):
+                return True
+
+    return False
 
 
 def build_itinerary(body, candidate_spots):
@@ -46,7 +70,6 @@ def build_itinerary(body, candidate_spots):
     start_time_str, end_time_str = body["start_time"], body["end_time"]
     transport_mode = body["transport_mode"]
 
-    # Parse "09:30 AM" and "05:00 PM" into datetime objects
     current_time = datetime.strptime(start_time_str, "%I:%M %p")
     end_time = datetime.strptime(end_time_str, "%I:%M %p")
 
@@ -54,7 +77,6 @@ def build_itinerary(body, candidate_spots):
     start_lat, start_lon = current_lat, current_lon
 
     itinerary = []
-    visited_names = set()
     lunch_done, dinner_done = False, False
 
     categories = [cat for cat, spots in candidate_spots.items() if spots]
@@ -82,8 +104,8 @@ def build_itinerary(body, candidate_spots):
                 continue
 
                 
-        # filter our already visited places
-        available = [p for p in candidate_spots[category] if p['name'] not in visited_names]
+        # filter our any duplicate places that already visited
+        available = [p for p in candidate_spots[category] if not is_duplicate_spot(p,itinerary)]
         if not available:
             failed_attempts += 1
             continue
@@ -125,7 +147,6 @@ def build_itinerary(body, candidate_spots):
                 elif is_dinner_window:
                     dinner_done = True
 
-            visited_names.add(best_spot["name"])
             current_time = departure
             current_lat, current_lon = best_spot["lat"], best_spot["lon"]
             failed_attempts = 0  # Reset since we successfully added a stop
