@@ -6,10 +6,11 @@ A Django-based REST API that builds time-aware, circular trip itineraries around
 
 Given a starting coordinate, time window (`start_time` to `end_time`), transport mode, and a list of interests, TraceTimeTrip:
 
-1. **Analyzes interests & meal windows** (`trace_app/analyze_intrests.py`): Filters out `Dining` if the trip window does not overlap lunch (`12:00 PM – 02:00 PM`) or dinner (`07:00 PM – 09:00 PM`), and maps each interest to Geoapify place categories.
-2. **Fetches candidate places** (`trace_app/places.py`): Queries the Geoapify Places API within a transport-mode-specific radius around `start_location`.
-3. **Builds a circular itinerary** (`trace_app/routing.py`): Greedily selects the nearest unvisited spot per category in round-robin order, estimating travel times with a Haversine-based road-distance approximation and ensuring enough time remains to return to the start location before `end_time`.
-4. **Build Google Map's link for circular itinerary** (`trace_app/map.py`): Marks origin and destination along with the waypoints in between and encode it in google maps offical direction link.
+1. **Validate input json** (`trace_app/serializers.py`): Validate input json with all the respected fields using Django REST framework serializers.
+2. **Analyzes interests & meal windows** (`trace_app/analyze_intrests.py`): Filters out `Dining` if the trip window does not overlap lunch (`12:00 PM – 02:00 PM`) or dinner (`07:00 PM – 09:00 PM`), and maps each interest to Geoapify place categories.
+3. **Fetches candidate places** (`trace_app/places.py`): Queries the Geoapify Places API within a transport-mode-specific radius around `start_location`.
+4. **Builds a circular itinerary** (`trace_app/routing.py`): Greedily selects the nearest unvisited spot per category in round-robin order, estimating travel times with a Haversine-based road-distance approximation and ensuring enough time remains to return to the start location before `end_time`.
+5. **Build Google Map's link for circular itinerary** (`trace_app/map.py`): Marks origin and destination along with the waypoints in between and encode it in google maps offical direction link.
 
 ## Project Structure
 
@@ -26,6 +27,7 @@ TTT/
     │   └── urls.py                 # Mounts /api/v1/trace/
     └── trace_app/
         ├── views.py                # POST /api/v1/trace/ handler
+        ├── serializers.py          # validate input json using DRF serializers
         ├── orchestrator.py         # Coordinates spot discovery, routing & map link
         ├── analyze_intrests.py     # Category mapping, search radius & meal checks
         ├── places.py               # Geoapify Places API client
